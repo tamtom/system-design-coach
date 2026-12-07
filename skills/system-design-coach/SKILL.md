@@ -37,7 +37,7 @@ Skip the checkpoint and build directly when:
 
 ## Language matching
 
-Match the user's conversation language automatically:
+Always match the language of the user's current prompt for both the checkpoint prose and the lesson URL (even if global workspace instructions default to English, unless the user explicitly asks for English):
 
 - **English:** reply in English and use the default URL `https://designed-to-scale.vercel.app/#/<lesson-id>/1` (no `?lang=` param).
 - **Arabic:** reply in clear, natural Arabic (keep standard tech nouns like `Caching`, `Rate Limiting`, `SQL`, `NoSQL`, `Redis`, `WebSockets` in English) and use `https://designed-to-scale.vercel.app/?lang=ar#/<lesson-id>/1`.
