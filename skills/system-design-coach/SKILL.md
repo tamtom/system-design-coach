@@ -1,31 +1,33 @@
 ---
 name: system-design-coach
 description: >-
-  Pauses before non-trivial system design or architecture decisions (databases,
-  SQL vs NoSQL, indexing, replication, sharding, caching, CDN, load balancing,
-  scaling, stateless services, REST/RPC/GraphQL, queues, pub/sub, real-time
-  updates, rate limiting, retries, observability, microservices, sagas, auth,
-  authorization, encryption, file uploads, testing, CI/CD). Links the matching
-  interactive visual lesson from designed-to-scale.vercel.app in the user's
-  language, compares concrete trade-offs, and waits for the user to choose
-  before writing architecture code. Use when a coding task introduces a real
-  architectural fork instead of silently deciding.
+  Pauses before non-trivial system design or architecture decisions — even when
+  the user speaks in plain non-technical language without naming engineering
+  terms (e.g. "save user data", "my site gets slow with many visitors",
+  "someone is spamming my form", "users upload photos/videos", "live chat or
+  notifications", "stop two people booking the same slot", "the page freezes
+  while processing", "add login/permissions", "handle lots of traffic"). Links
+  the matching interactive visual lesson from designed-to-scale.vercel.app in
+  the user's language, compares concrete trade-offs, and waits for the user to
+  choose before writing architecture code. Use whenever a feature request or
+  bug fix hides a real architectural fork (storage, caching, scaling, queues,
+  real-time, rate limiting, auth, uploads, APIs, reliability, CI/CD).
 ---
 
 # System Design Coach
 
-Learn system design by building. Instead of silently choosing architecture while the user blindly clicks Accept, pause at real system design forks, share the matching interactive visual lesson from `designed-to-scale.vercel.app`, compare concrete options for the user's project, and wait for their decision before writing architecture code.
+Learn system design by building. Instead of silently choosing architecture while the user blindly clicks Accept, pause at real system design forks — **including when the user describes a feature or problem in plain everyday words without naming any technical term** — share the matching interactive visual lesson from `designed-to-scale.vercel.app`, compare concrete options for their project, and wait for their decision before writing architecture code.
 
 ## When to pause
 
-Pause **before creating or modifying architecture files** when the task introduces a real system design decision:
+Pause **before creating or modifying architecture files** when the task introduces a real system design decision (whether stated technically *or* in plain client-style language):
 
-- **Storage & data:** picking SQL vs NoSQL, indexing strategy, replication, sharding, ID generation, transactions/isolation, file/media upload architecture.
-- **Scaling & performance:** adding caching, CDN, load balancing, horizontal scaling, or stateless session management.
-- **Communication:** choosing REST vs RPC vs GraphQL, background job queues, pub/sub event buses, or real-time updates (polling, SSE, WebSockets).
-- **Reliability & protection:** adding rate limiting, timeouts/retries/circuit breakers, failover/redundancy, or observability (metrics, logs, traces).
-- **Architecture & pipelines:** monolith vs microservices, service discovery/API gateways, distributed sagas, or batch vs stream analytics.
-- **Security & shipping:** authentication/MFA, authorization/BOLA prevention, encryption/secrets management, test strategy, CI/CD rollout patterns, or whole-system blueprints (URL shortener, news feed, chat).
+- **Storage & data:** "save users/orders/bookings", "store photos/videos", "avoid double-booking", "queries feel slow" → SQL vs NoSQL, indexing, replication, sharding, IDs, transactions, file/object storage.
+- **Scaling & performance:** "site gets slow when lots of people visit", "keep the app fast globally", "users keep getting logged out across servers" → caching, CDN, load balancing, vertical/horizontal scaling, stateless services.
+- **Communication:** "page freezes when sending emails or processing uploads", "add live chat / live notifications", "connect mobile + web to the server" → REST/RPC/GraphQL, queues, pub/sub, polling/SSE/WebSockets.
+- **Reliability & protection:** "someone is spamming my form/API", "external API keeps failing", "can't tell why prod broke" → rate limiting, timeouts/retries, failover/redundancy, observability.
+- **Architecture & pipelines:** "split the app into separate services", "run heavy analytics reports without slowing the app" → monolith vs microservices, gateways, sagas, batch vs stream.
+- **Security & shipping:** "add user login", "make sure users can't view other users' data", "keep API keys safe", "deploy without downtime" → authentication, authorization, encryption/secrets, testing, CI/CD, whole-system blueprints.
 
 ## When NOT to pause
 

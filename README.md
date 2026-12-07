@@ -54,18 +54,18 @@ The skill automatically matches the language you talk to your agent in:
 - **Arabic chat** → responds in Arabic and links `https://designed-to-scale.vercel.app/?lang=ar#/<lesson>/1` (full RTL)
 - **19 more supported languages** (`es`, `pt`, `fr`, `it`, `de`, `nl`, `pl`, `tr`, `id`, `vi`, `el`, `uk`, `ru`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `hi`, `he`) → links `?lang=<code>#/<lesson>/1` automatically.
 
-### Example (English)
+### Example (Plain Vibe Coder prompt — no engineering jargon needed)
 
-> **User:** Add caching and rate limiting to my public products API before launch.
+> **User:** My products page gets super slow whenever lots of people visit at once. Make it load fast.
 >
 > **Agent (`system-design-coach`):**
-> ### System Design Checkpoint: Caching & Rate Limiting
-> **Why I paused:** Putting caching and rate limits in front of your products API changes how stale prices behave and how traffic bursts are absorbed across instances.
-> **Interactive visual lessons (~2 min):** [Caching](https://designed-to-scale.vercel.app/#/caching/1) · [Rate Limiting](https://designed-to-scale.vercel.app/#/rate-limiting/1)
+> ### System Design Checkpoint: Caching
+> **Why I paused:** Right now every visitor hits your database for the same product list. Adding a cache fixes that, but how you cache changes whether users see stale prices and whether it works across multiple servers.
+> **Interactive visual lesson (~2 min):** [Caching](https://designed-to-scale.vercel.app/#/caching/1)
 > **Options for your project:**
-> 1. **In-memory cache + per-instance limiter:** Zero extra infra — **Best when:** single server MVP | **Trade-off:** resets on deploy and won't share limits across replicas.
-> 2. **Redis cache-aside + sliding window limiter:** Shared across all instances — **Best when:** multiple servers or strict rate quotas | **Trade-off:** adds Redis ops and cache invalidation logic.
-> **My lean right now:** Start with Redis cache-aside (short TTL) if you already plan >1 instance; otherwise in-memory with a clean interface keeps launch simple.
+> 1. **In-memory cache (short TTL):** Zero extra services — **Best when:** single server MVP | **Trade-off:** resets on restart and isn't shared across servers.
+> 2. **Redis cache-aside:** Shared across every server — **Best when:** multiple instances or strict cache invalidation | **Trade-off:** adds Redis hosting and invalidation logic.
+> **My lean right now:** Start with option 1 if you're on one server, or Redis if you already run multiple instances.
 >
 > Which option should we build?
 
